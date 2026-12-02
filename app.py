@@ -35,14 +35,15 @@ h1, h2, h3 {
 # -------------------- VERİ --------------------
 
 
+import os
+
 @st.cache_data
 def load_data():
-     df = pd.read_csv(os.path.join(os.path.dirname(__file__), "uber-raw-data-sep14.csv"))
-    df["Date/Time"] = pd.to_datetime(
-        df["Date/Time"],
-        errors="coerce"
-    )
+    BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+    csv_path = os.path.join(BASE_DIR, "uber-raw-data-sep14.csv")
 
+    df = pd.read_csv(csv_path)
+    df["Date/Time"] = pd.to_datetime(df["Date/Time"], errors="coerce")
     df = df.dropna(subset=["Date/Time", "Lat", "Lon"])
 
     df["Day"] = df["Date/Time"].dt.day
@@ -50,7 +51,6 @@ def load_data():
     df["Weekday"] = df["Date/Time"].dt.dayofweek
 
     return df
-
 
 data = load_data()
 
